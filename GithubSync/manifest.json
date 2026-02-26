@@ -1,0 +1,18 @@
+{
+    "id": "20f256c6-90cc-4a53-bc6a-da341586020a",
+    "version": "1.0.0",
+    "platform": "all",
+    "arch": "all",
+    "name": "GithubSync",
+    "logo": "/logo.png",
+    "keywords": ["github", "sync", "backup", "git", "upload", "pull"],
+    "devTools": false,
+    "main": {
+        "url": "index.html",
+        "width": 680,
+        "height": 520,
+        "minWidth": 600,
+        "minHeight": 400,
+        "resizable": true
+    }
+}

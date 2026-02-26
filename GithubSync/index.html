@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 顶部状态栏 -->
+<div class="header">
+    <div class="header-left">
+        <div class="header-logo">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </div>
+        <span class="header-title">GithubSync</span>
+        <span class="header-author">liqichen</span>
+        <div class="header-divider"></div>
+        <span class="header-lib" id="libName">未连接</span>
+    </div>
+    <div class="header-right">
+        <div class="status-badge offline" id="statusBadge">
+            <span class="status-badge-dot"></span>
+            <span id="statusText">未配置</span>
+        </div>
+        <button class="btn-icon" id="btnSettings" title="设置">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+        </button>
+    </div>
+</div>
+
+<!-- 主区域 -->
+<div class="main">
+    <!-- 差异监测标签条 -->
+    <div class="diff-monitor" id="diffMonitor">
+        <div class="diff-tag local">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span class="diff-tag-label">本地</span>
+            <span class="diff-tag-count" id="diffLocalTotal">--</span>
+        </div>
+        <div class="diff-tag cloud">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            <span class="diff-tag-label">云端</span>
+            <span class="diff-tag-count" id="diffCloudTotal">--</span>
+        </div>
+        <div class="diff-separator"></div>
+        <div class="diff-tag new" id="diffNewTag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span class="diff-tag-label">待上传</span>
+            <span class="diff-tag-count" id="diffLocalOnly">0</span>
+        </div>
+        <div class="diff-tag pull" id="diffPullTag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 8 12 12 16 8"/><line x1="12" y1="12" x2="12" y2="3"/></svg>
+            <span class="diff-tag-label">待拉取</span>
+            <span class="diff-tag-count" id="diffCloudOnly">0</span>
+        </div>
+        <div class="diff-tag deleted" id="diffDeletedTag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span class="diff-tag-label">云端已删</span>
+            <span class="diff-tag-count" id="diffDeleted">0</span>
+        </div>
+        <div class="diff-tag changed" id="diffChangedTag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <span class="diff-tag-label">已修改</span>
+            <span class="diff-tag-count" id="diffModified">0</span>
+        </div>
+        <button class="diff-refresh-btn" id="btnRefreshDiff" title="刷新差异对比（拉取云端最新状态）">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg>
+        </button>
+    </div>
+
+    <!-- 差异详情面板 -->
+    <div class="diff-detail-panel" id="diffDetailPanel" style="display:none;">
+        <div class="diff-detail-header" id="diffDetailToggle">
+            <div class="diff-detail-header-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                <span>差异详情</span>
+                <span class="diff-detail-count" id="diffDetailCount">0 项</span>
+            </div>
+            <button class="diff-detail-close" id="diffDetailClose">收起</button>
+        </div>
+        <div class="diff-detail-content" id="diffDetailContent"></div>
+    </div>
+
+    <div class="cards-grid">
+        <!-- 以本地为主同步 -->
+        <div class="card">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                </svg>
+            </div>
+            <div class="card-title">以本地为主同步</div>
+            <div class="card-desc">本地完整覆盖云端（新增/修改/删除全同步）</div>
+            <div class="card-progress" id="progressUpload"><div class="card-progress-bar"></div></div>
+            <button class="card-btn" id="btnUpload" data-action="upload">
+                <span class="spinner"></span>
+                <span class="btn-text">Local → Cloud</span>
+            </button>
+        </div>
+        <!-- 以云为主同步 -->
+        <div class="card">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="8 8 12 12 16 8"/><line x1="12" y1="12" x2="12" y2="3"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                </svg>
+            </div>
+            <div class="card-title">以云为主同步</div>
+            <div class="card-desc">云端完整覆盖本地（本地独有将删除）</div>
+            <div class="card-progress" id="progressPull"><div class="card-progress-bar"></div></div>
+            <button class="card-btn" id="btnPull" data-action="pull">
+                <span class="spinner"></span>
+                <span class="btn-text">Cloud → Local</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 上次同步信息 -->
+    <div class="last-sync-bar" id="lastSyncBar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="last-sync-text" id="lastSyncText">上次同步: --</span>
+    </div>
+
+    <!-- 自动同步状态栏 -->
+    <div class="auto-sync-bar" id="autoSyncBar" style="display: none;">
+        <div class="auto-sync-bar-left">
+            <div class="auto-sync-indicator">
+                <span class="auto-sync-dot"></span>
+                <span class="auto-sync-status-text" id="autoSyncStatusText">自动同步已开启</span>
+            </div>
+        </div>
+        <div class="auto-sync-bar-center">
+            <div class="auto-sync-countdown-wrap">
+                <svg class="countdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="auto-sync-countdown" id="autoSyncCountdown">--:--</span>
+            </div>
+            <div class="auto-sync-progress-bar" id="autoSyncProgressBar">
+                <div class="auto-sync-progress-fill" id="autoSyncProgressFill"></div>
+            </div>
+        </div>
+        <div class="auto-sync-bar-right">
+            <button class="auto-sync-toggle-btn" id="autoSyncQuickToggle" title="暂停/恢复自动同步">
+                <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 日志面板（Sheet） -->
+<div class="log-panel" id="logPanel">
+    <div class="log-header" id="logToggle">
+        <div class="log-drag-handle" id="logDragHandle" title="拖动调整高度"></div>
+        <div class="log-header-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <span>操作日志</span>
+        </div>
+        <button class="log-clear" id="logClear">清空</button>
+    </div>
+    <div class="log-content" id="logContent"></div>
+</div>
+
+<!-- 设置模态框 -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <span class="modal-title">插件设置</span>
+            <button class="modal-close" id="modalClose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label">GitHub Token</label>
+                <div class="form-input-wrap">
+                    <input type="password" class="form-input" id="inputToken" placeholder="ghp_xxx 或 github_pat_xxx">
+                    <button class="toggle-pwd" id="togglePwd">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+                <span class="form-hint">Classic Token (ghp_) 需勾选 repo 权限；Fine-grained Token (github_pat_) 需添加 Contents: Read and write 权限</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">仓库地址</label>
+                <input type="text" class="form-input" id="inputRepo" placeholder="https://github.com/username/repo.git">
+                <span class="form-hint">GitHub 仓库的 HTTPS 克隆地址</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Git 路径（可选）</label>
+                <input type="text" class="form-input" id="inputGitPath" placeholder="留空则自动检测">
+                <span class="form-hint">Git 可执行文件路径，一般无需配置</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">同步目录（可选）</label>
+                <input type="text" class="form-input" id="inputSyncDir" placeholder="留空则使用默认目录">
+                <span class="form-hint">Git 仓库工作目录，默认直接使用 Eagle 库目录（拉取时直接覆盖本地文件）</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">冲突策略</label>
+                <select class="form-select" id="selectConflict">
+                    <option value="local">本地优先</option>
+                    <option value="remote">远程优先</option>
+                </select>
+            </div>
+            <!-- 自动同步设置 -->
+            <div class="form-divider"></div>
+            <div class="form-group">
+                <label class="form-label">自动同步</label>
+                <div class="auto-sync-row">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="inputAutoSync">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="auto-sync-label" id="autoSyncLabel">已关闭</span>
+                </div>
+                <span class="form-hint">开启后将按照设定的间隔自动执行上传同步</span>
+            </div>
+            <div class="form-group" id="autoSyncIntervalGroup">
+                <label class="form-label">同步间隔（分钟）</label>
+                <div class="interval-input-wrap">
+                    <input type="number" class="form-input" id="inputAutoSyncInterval" min="1" max="1440" value="30" placeholder="30">
+                    <span class="interval-unit">分钟</span>
+                </div>
+                <div class="interval-presets">
+                    <button class="preset-btn" data-minutes="10">10分钟</button>
+                    <button class="preset-btn" data-minutes="30">30分钟</button>
+                    <button class="preset-btn" data-minutes="60">1小时</button>
+                    <button class="preset-btn" data-minutes="120">2小时</button>
+                    <button class="preset-btn" data-minutes="360">6小时</button>
+                </div>
+                <span class="form-hint">设定自动上传同步到 GitHub 的时间间隔，范围 1~1440 分钟</span>
+            </div>
+            <!-- 超时设置 -->
+            <div class="form-divider"></div>
+            <div class="form-group">
+                <label class="form-label">传输超时设置</label>
+                <span class="form-hint" style="margin-bottom:8px;">首次上传大量图库数据时，建议适当增大超时时间以避免中断</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label form-label-sm">网络操作超时（Clone / Pull / Push）</label>
+                <div class="interval-input-wrap">
+                    <input type="number" class="form-input" id="inputTimeoutNetwork" min="60" max="7200" value="600" placeholder="600">
+                    <span class="interval-unit">秒</span>
+                </div>
+                <div class="interval-presets">
+                    <button class="preset-btn timeout-preset" data-field="inputTimeoutNetwork" data-seconds="300">5分钟</button>
+                    <button class="preset-btn timeout-preset" data-field="inputTimeoutNetwork" data-seconds="600">10分钟</button>
+                    <button class="preset-btn timeout-preset" data-field="inputTimeoutNetwork" data-seconds="1800">30分钟</button>
+                    <button class="preset-btn timeout-preset" data-field="inputTimeoutNetwork" data-seconds="3600">1小时</button>
+                </div>
+                <span class="form-hint">推送/拉取/克隆等大数据量操作的超时时间，默认 600 秒（10分钟）</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label form-label-sm">Fetch 超时</label>
+                <div class="interval-input-wrap">
+                    <input type="number" class="form-input" id="inputTimeoutFetch" min="30" max="3600" value="120" placeholder="120">
+                    <span class="interval-unit">秒</span>
+                </div>
+                <span class="form-hint">获取远程状态（git fetch）的超时时间，默认 120 秒</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label form-label-sm">普通命令超时</label>
+                <div class="interval-input-wrap">
+                    <input type="number" class="form-input" id="inputTimeoutDefault" min="15" max="1800" value="60" placeholder="60">
+                    <span class="interval-unit">秒</span>
+                </div>
+                <span class="form-hint">状态查询、垃圾回收等命令的超时时间，默认 60 秒</span>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="btnCancel">取消</button>
+            <button class="btn btn-primary" id="btnSave">保存</button>
+        </div>
+    </div>
+</div>
+
+<!-- 确认弹窗 -->
+<div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-dialog">
+        <div class="confirm-icon" id="confirmIcon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="confirm-title" id="confirmTitle">确认操作</div>
+        <div class="confirm-msg" id="confirmMsg">确定要执行此操作吗？</div>
+        <div class="confirm-actions">
+            <button class="btn btn-secondary" id="confirmCancel">取消</button>
+            <button class="btn btn-danger" id="confirmOk">确认</button>
+        </div>
+    </div>
+</div>
+
+<!-- JS 模块 -->
+<script src="js/logger.js"></script>
+<script src="js/config.js"></script>
+<script src="js/git-manager.js"></script>
+<script src="js/eagle-api.js"></script>
+<script src="js/sync-engine.js"></script>
+<script src="js/auto-sync.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
